@@ -67,7 +67,7 @@ A URI reference that identifies the problem type.
 
 Type: `string`
 
-A short, human-readable summary of the problem type. Defaults to the standard title for the given status code.
+A short, human-readable summary of the problem type. Defaults to the standard title for supported status codes, including 429, 502, 503 and 504, or `Unknown Error` for other codes. Provide a custom title to override the default.
 
 ##### status
 
