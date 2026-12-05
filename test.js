@@ -59,6 +59,23 @@ test("defaults title to Unknown Error for unrecognized status", (t) => {
   t.is(problem.title, "Unknown Error");
 });
 
+test("default titles describe common transient HTTP failures", (t) => {
+  for (const [status, title] of [
+    [429, "Too Many Requests"],
+    [502, "Bad Gateway"],
+    [503, "Service Unavailable"],
+    [504, "Gateway Timeout"],
+  ]) {
+    const problem = new ProblemDetail({ status });
+    t.is(problem.title, title);
+    t.is(JSON.parse(toResponse(problem).body).title, title);
+  }
+  t.is(
+    new ProblemDetail({ status: 503, title: "Maintenance" }).title,
+    "Maintenance"
+  );
+});
+
 test("inherits from Error", (t) => {
   const problem = new ProblemDetail({ detail: "Something broke", status: 500 });
   t.true(problem instanceof Error);
