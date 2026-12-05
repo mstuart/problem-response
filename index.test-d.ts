@@ -1,4 +1,5 @@
 import { expectError, expectType } from "tsd";
+import type { ProblemDetailJson, ProblemResponse } from "./index.js";
 import {
   badRequest,
   conflict,
@@ -7,8 +8,6 @@ import {
   isProblemDetail,
   notFound,
   ProblemDetail,
-  type ProblemDetailJson,
-  type ProblemResponse,
   toResponse,
   unauthorized,
   unprocessableEntity,

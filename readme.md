@@ -1,19 +1,55 @@
 <div align="center">
-  <img src="docs/assets/logo.svg" alt="problem-response — RFC 9457 Problem Details for HTTP APIs — framework-agnostic, TypeScript-first error responses" width="720">
+  <img
+    src="docs/assets/logo.svg"
+    alt="problem-response — RFC 9457 Problem Details for HTTP APIs — framework-agnostic, TypeScript-first error responses"
+    width="720"
+  >
 </div>
 
-<p align="center"><strong>RFC 9457 Problem Details for HTTP APIs — framework-agnostic, TypeScript-first error responses</strong></p>
+<p align="center">
+  <strong
+    >RFC 9457 Problem Details for HTTP APIs — framework-agnostic,
+    TypeScript-first error responses</strong
+  >
+</p>
 
 <p align="center">
-  <a href="https://github.com/mstuart/problem-response/actions/workflows/main.yml"><img src="https://github.com/mstuart/problem-response/actions/workflows/main.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-  <a href="https://www.npmjs.com/package/problem-response"><img src="https://img.shields.io/npm/v/problem-response?label=npm" alt="npm"></a>
-  <img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node 20+">
-  <a href="https://deepwiki.com/mstuart/problem-response"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
-  <a href="https://socket.dev/npm/package/problem-response"><img src="https://socket.dev/api/badge/npm/package/problem-response" alt="Socket"></a>
+  <a
+    href="https://github.com/mstuart/problem-response/actions/workflows/main.yml"
+    ><img
+      src="https://github.com/mstuart/problem-response/actions/workflows/main.yml/badge.svg"
+      alt="CI"
+    ></a
+  >
+  <a href="LICENSE"
+    ><img
+      src="https://img.shields.io/badge/license-MIT-blue.svg"
+      alt="License: MIT"
+    ></a
+  >
+  <a href="https://www.npmjs.com/package/problem-response"
+    ><img
+      src="https://img.shields.io/npm/v/problem-response?label=npm"
+      alt="npm"
+    ></a
+  >
+  <img
+    src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg"
+    alt="Node 20+"
+  >
+  <a href="https://deepwiki.com/mstuart/problem-response"
+    ><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a
+  >
+  <a href="https://socket.dev/npm/package/problem-response"
+    ><img
+      src="https://socket.dev/api/badge/npm/package/problem-response"
+      alt="Socket"
+    ></a
+  >
 </p>
 
 ---
+
 ## Install
 
 ```sh
@@ -23,22 +59,27 @@ npm install problem-response
 ## Usage
 
 ```js
-import {ProblemDetail, toResponse, notFound, badRequest} from 'problem-response';
+import {
+  ProblemDetail,
+  toResponse,
+  notFound,
+  badRequest,
+} from "problem-response";
 
 // Using factory functions
-const problem = notFound('The requested user was not found.');
+const problem = notFound("The requested user was not found.");
 console.log(problem.toJSON());
 // => {type: 'about:blank', title: 'Not Found', status: 404, detail: 'The requested user was not found.'}
 
 // Using the constructor directly
 const detailed = new ProblemDetail({
-	type: 'https://api.example.com/problems/out-of-credit',
-	title: 'You do not have enough credit.',
-	status: 403,
-	detail: 'Your current balance is 30, but that costs 50.',
-	instance: '/account/12345/msgs/abc',
-	balance: 30,
-	accounts: ['/account/12345', '/account/67890'],
+  type: "https://api.example.com/problems/out-of-credit",
+  title: "You do not have enough credit.",
+  status: 403,
+  detail: "Your current balance is 30, but that costs 50.",
+  instance: "/account/12345/msgs/abc",
+  balance: 30,
+  accounts: ["/account/12345", "/account/67890"],
 });
 
 // Convert to HTTP response
@@ -71,7 +112,7 @@ A short, human-readable summary of the problem type. Defaults to the standard ti
 
 ##### status
 
-Type: `number` *(required)*
+Type: `number` _(required)_
 
 The HTTP status code for this problem.
 
