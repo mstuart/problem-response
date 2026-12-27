@@ -398,3 +398,23 @@ test("custom type URI is preserved", (t) => {
   t.is(json.type, "https://api.example.com/problems/out-of-credit");
   t.is(json.instance, "/account/12345/msgs/abc");
 });
+
+test("toResponse can serialize a frozen custom problem representation", (t) => {
+  const representation = Object.freeze({
+    status: 400,
+    title: "Bad Request",
+    type: "about:blank",
+    toJSON() {
+      return { unexpected: true };
+    },
+  });
+  const problem = badRequest();
+  problem.toJSON = () => representation;
+
+  t.deepEqual(JSON.parse(toResponse(problem).body), {
+    status: 400,
+    title: "Bad Request",
+    type: "about:blank",
+  });
+  t.is(typeof representation.toJSON, "function");
+});

@@ -81,12 +81,11 @@ export class ProblemDetail extends Error {
 export function toResponse(problem) {
   const json = problem.toJSON();
 
-  if (typeof json.toJSON === "function") {
-    json.toJSON = undefined;
-  }
+  const body =
+    typeof json.toJSON === "function" ? { ...json, toJSON: undefined } : json;
 
   return {
-    body: JSON.stringify(json),
+    body: JSON.stringify(body),
     headers: {
       "content-type": "application/problem+json",
     },
