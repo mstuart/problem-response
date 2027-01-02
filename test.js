@@ -76,6 +76,26 @@ test("default titles describe common transient HTTP failures", (t) => {
   );
 });
 
+test("about:blank uses the standard titles for registered error statuses", (t) => {
+  for (const [status, title] of [
+    [405, "Method Not Allowed"],
+    [412, "Precondition Failed"],
+    [413, "Content Too Large"],
+    [415, "Unsupported Media Type"],
+    [423, "Locked"],
+    [431, "Request Header Fields Too Large"],
+    [501, "Not Implemented"],
+    [507, "Insufficient Storage"],
+    [511, "Network Authentication Required"],
+  ]) {
+    const problem = new ProblemDetail({ status });
+    t.is(problem.title, title);
+    t.is(JSON.parse(toResponse(problem).body).title, title);
+  }
+  t.is(new ProblemDetail({ status: 499 }).title, "Unknown Error");
+  t.is(new ProblemDetail({ status: 405, title: "Custom" }).title, "Custom");
+});
+
 test("inherits from Error", (t) => {
   const problem = new ProblemDetail({ detail: "Something broke", status: 500 });
   t.true(problem instanceof Error);

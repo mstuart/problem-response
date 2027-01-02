@@ -108,7 +108,7 @@ A URI reference that identifies the problem type.
 
 Type: `string`
 
-A short, human-readable summary of the problem type. Defaults to the standard title for supported status codes, including 429, 502, 503 and 504, or `Unknown Error` for other codes. Provide a custom title to override the default.
+A short, human-readable summary of the problem type. Defaults to a title from the [HTTP status code registry](https://www.iana.org/assignments/http-status-codes/) for supported 4xx and 5xx codes. Status 422 uses `Unprocessable Entity` for compatibility. Other codes default to `Unknown Error`. Provide a custom title to override the default.
 
 ##### status
 
